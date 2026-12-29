@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unidad de Flagrancia | Corte Superior de Justicia de Lima Este</title>
+    <meta name="description" content="Portal institucional de la Unidad de Flagrancia de la Corte Superior de Justicia de Lima Este. Información, programación de audiencias, datos abiertos y estadísticas.">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Chart.js CDN para gráficos de estadísticas -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Configuración personalizada de Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        judicial: {
+                            blue: '#0b3d7a',
+                            accent: '#1d4ed8',
+                            red: '#8b1e24',
+                            dark: '#1a202c',
+                            darker: '#111827',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Estilos suaves para el acordeón y transiciones */
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s ease, padding 0.35s ease;
+        }
+        .accordion-item.active .accordion-content {
+            max-height: 300px;
+        }
+        .accordion-item.active .accordion-icon {
+            transform: rotate(180deg);
+        }
+        .accordion-icon {
+            transition: transform 0.3s ease;
+        }
+
+        /* Banner principal (fachada centrada + texto a la izquierda) */
+        .hero-banner {
+            position: relative;
+            width: 100%;
+            height: 520px;
+            min-height: 420px;
+            overflow: hidden;
+            background-color: #0b192c;
+            display: flex;
+            align-items: center;
+        }
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 45%;
+            display: block;
+        }
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                90deg,
+                rgba(11, 25, 44, 0.88) 0%,
+                rgba(17, 34, 64, 0.65) 50%,
+                rgba(11, 61, 122, 0.30) 100%
+            );
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 32px;
+            color: #ffffff;
+            text-align: left;
+        }
+        .hero-badge {
+            display: inline-block;
+            background: #1d4ed8;
+            color: #fff;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            padding: 6px 14px;
+            border-radius: 6px;
+            margin-bottom: 16px;
+        }
+        .hero-kicker {
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: #bfdbfe;
+            margin: 0 0 8px 0;
+        }
+        .hero-title {
+            font-size: clamp(2rem, 4.5vw, 3.6rem);
+            font-weight: 800;
+            line-height: 1.08;
+            margin: 0 0 16px 0;
+            max-width: 720px;
+        }
+        .hero-desc {
+            font-size: 15px;
+            line-height: 1.6;
+            color: #e5e7eb;
+            max-width: 560px;
+            margin: 0 0 24px 0;
+        }
+        .hero-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 2px solid rgba(255, 255, 255, 0.85);
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: background 0.2s, color 0.2s;
+        }
+        .hero-btn:hover {
+            background: #ffffff;
+            color: #0b192c;
+        }
+        @media (max-width: 768px) {
+            .hero-banner {
+                height: 440px;
+            }
+            .hero-content {
+                padding: 0 20px;
+            }
+        }
+    </style>
+</head>
+<body class="font-sans bg-gray-50 text-gray-800 antialiased overflow-x-hidden">
+
+    <!-- 1. BARRA SUPERIOR DELGADA (TOP BAR) -->
+    <div class="bg-gray-100 border-b border-gray-200 text-xs text-gray-600">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-col sm:flex-row justify-between items-center gap-2">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-location-dot text-judicial-blue"></i>
+                <span>Jr, Los Tornillos 1629, San Juan de Lurigancho 15431, Lima Este, Perú</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="#" aria-label="Facebook" class="hover:text-judicial-blue transition"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#" aria-label="X / Twitter" class="hover:text-judicial-blue transition"><i class="fa-brands fa-x-twitter"></i></a>
+                <a href="#" aria-label="Instagram" class="hover:text-judicial-blue transition"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" aria-label="YouTube" class="hover:text-judicial-blue transition"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. CABECERA PRINCIPAL BLANCA -->
+    <header class="bg-white shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex flex-col lg:flex-row items-center justify-between gap-4">
+                <!-- Logo Tipográfico Institucional -->
+                <a href="#inicio" class="flex items-center gap-3 group">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-judicial-red to-red-900 text-white flex items-center justify-center shadow-md">
+                        <i class="fa-solid fa-scale-balanced text-2xl"></i>
+                    </div>
+                    <div class="leading-tight">
+                        <div class="text-lg sm:text-xl font-extrabold tracking-tight text-gray-900">
+                            UNIDAD DE <span class="text-judicial-red">FLAGRANCIA</span>
+                        </div>
+                        <div class="text-xs font-semibold tracking-wider text-gray-500 uppercase">
+                            CSJ Lima Este
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Bloques Informativos, Botón y Contador -->
+                <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-6">
+                    <!-- Correo -->
+                    <div class="flex items-center gap-2.5 text-sm">
+                        <div class="w-9 h-9 rounded-lg bg-blue-50 text-judicial-blue flex items-center justify-center">
+                            <i class="fa-regular fa-envelope"></i>
+                        </div>
+                        <div>
+                            <p class="text-[11px] font-semibold text-gray-400 uppercase">Correo</p>
+                            <a href="mailto:uf_csjlimaeste@pj.gob.pe" class="font-medium text-gray-800 hover:text-judicial-blue transition">
+                                uf_csjlimaeste@pj.gob.pe
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Distrito Judicial -->
+                    <div class="hidden sm:flex items-center gap-2.5 text-sm border-l border-gray-200 pl-6">
+                        <div class="w-9 h-9 rounded-lg bg-blue-50 text-judicial-blue flex items-center justify-center">
+                            <i class="fa-solid fa-building-columns"></i>
+                        </div>
+                        <div>
+                            <p class="text-[11px] font-semibold text-gray-400 uppercase">Distrito Judicial</p>
+                            <p class="font-semibold text-gray-800">Lima Este</p>
+                        </div>
+                    </div>
+
+                    <!-- Botón Contáctanos -->
+                    <a href="#contactanos" class="bg-judicial-blue hover:bg-judicial-accent text-white text-sm font-semibold px-5 py-2.5 rounded-lg shadow transition">
+                        Contáctanos
+                    </a>
+
+                    <!-- Contador de Visitas -->
+                    <div class="bg-judicial-darker text-white px-4 py-1.5 rounded-lg text-center min-w-[115px] shadow">
+                        <div id="visitCounter" class="font-mono text-base font-bold tracking-widest leading-tight">00001250</div>
+                        <div class="text-[9px] font-semibold tracking-widest text-gray-300 uppercase">VISITAS</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 3. BARRA DE NAVEGACIÓN PRINCIPAL OSCURA -->
+    <nav class="bg-judicial-dark text-white sticky top-0 z-50 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-14">
+                <!-- Menú Desktop -->
+                <div class="hidden md:flex items-center space-x-1 lg:space-x-2 text-xs font-semibold tracking-wider uppercase">
+                    <a href="#inicio" class="px-3 py-2 rounded-md hover:bg-white/10 transition text-blue-300">Inicio</a>
+                    <a href="#nosotros" class="px-3 py-2 rounded-md hover:bg-white/10 transition">Nosotros</a>
+                    <a href="#datos-abiertos" class="px-3 py-2 rounded-md hover:bg-white/10 transition">Datos Abiertos</a>
+                    <a href="#estadisticas" class="px-3 py-2 rounded-md hover:bg-white/10 transition">Estadísticas</a>
+                    <a href="#noticias" class="px-3 py-2 rounded-md hover:bg-white/10 transition">Noticias</a>
+                    <a href="#boletines" class="px-3 py-2 rounded-md hover:bg-white/10 transition">Boletines</a>
+                    <a href="#servicios" class="px-3 py-2 rounded-md hover:bg-white/10 transition">Servicios</a>
+                    <a href="#contactanos" class="px-3 py-2 rounded-md hover:bg-white/10 transition">Contáctanos</a>
+                </div>
+
+                <!-- Texto en móvil -->
+                <div class="md:hidden text-xs font-bold tracking-wider uppercase text-gray-200">
+                    Menú Institucional
+                </div>
+
+                <!-- Botón Hamburguesa Móvil -->
+                <button id="menuToggle" type="button" aria-label="Abrir menú" class="md:hidden p-2 rounded-md text-gray-200 hover:text-white hover:bg-white/10 focus:outline-none">
+                    <i id="menuIcon" class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menú Desplegable Móvil -->
+        <div id="mobileMenu" class="hidden md:hidden bg-gray-900 border-t border-gray-800 px-4 pt-2 pb-4 space-y-1 text-sm font-medium uppercase">
+            <a href="#inicio" class="mobile-link block px-3 py-2 rounded-md hover:bg-white/10">Inicio</a>
+            <a href="#nosotros" class="mobile-link block px-3 py-2 rounded-md hover:bg-white/10">Nosotros</a>
+            <a href="#datos-abiertos" class="mobile-link block px-3 py-2 rounded-md hover:bg-white/10">Datos Abiertos</a>
+            <a href="#estadisticas" class="mobile-link block px-3 py-2 rounded-md hover:bg-white/10">Estadísticas</a>
+            <a href="#noticias" class="mobile-link block px-3 py-2 rounded-md hover:bg-white/10">Noticias</a>
+            <a href="#boletines" class="mobile-link block px-3 py-2 rounded-md hover:bg-white/10">Boletines</a>
+            <a href="#servicios" class="mobile-link block px-3 py-2 rounded-md hover:bg-white/10">Servicios</a>
+            <a href="#contactanos" class="mobile-link block px-3 py-2 rounded-md hover:bg-white/10">Contáctanos</a>
+        </div>
+    </nav>
+
+    <!-- 4. BANNER PRINCIPAL (HERO) -->
+    <section id="inicio" class="hero-banner">
+        <img
+            src="img/fachada-flagrancia.jpg"
+            alt="Fachada de la Unidad de Flagrancia de la Corte Superior de Justicia de Lima Este"
+            class="hero-bg"
+        >
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content">
+            <span class="hero-badge">Flagrancia</span>
+            <p class="hero-kicker">En menos de 24 horas</p>
+            <h1 class="hero-title">AUDIENCIAS PRESENCIALES</h1>
+            <p class="hero-desc">
+                Justicia célere, transparente y articulada al servicio de la ciudadanía en el distrito judicial de Lima Este.
+            </p>
+            <a href="#servicios" class="hero-btn">
+                <i class="fa-regular fa-calendar-check"></i>
+                Programación
+            </a>
+        </div>
+    </section>
+
+    <!-- 5. FRANJA AZUL INSTITUCIONAL DESTACADA -->
+    <section id="datos-abiertos" class="relative z-10 -mt-8 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-judicial-blue text-white rounded-xl shadow-xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="text-center md:text-left">
+                <h2 class="text-sm sm:text-base lg:text-lg font-bold uppercase tracking-wide leading-snug">
+                    Plataforma de Datos Abiertos de la Unidad de Flagrancia de la Corte Superior de Justicia de Lima Este
+                </h2>
+                <p class="text-blue-200 text-xs sm:text-sm mt-1">
+                    Consulta estadísticas, reportes mensuales e indicadores de gestión judicial actualizados.
+                </p>
+            </div>
+            <a href="#estadisticas" class="shrink-0 bg-white/15 hover:bg-white hover:text-judicial-blue border border-white/30 text-white text-xs font-bold uppercase tracking-wider px-6 py-3.5 rounded-lg transition shadow">
+                Ver Datos Abiertos
+            </a>
+        </div>
+    </section>
+
+    <!-- 6. SECCIÓN PRINCIPAL EN DOS COLUMNAS: NOSOTROS Y ÓRGANOS JURISDICCIONALES -->
+    <section id="nosotros" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+            <!-- Columna Izquierda: Sobre Nosotros -->
+            <div class="lg:col-span-6">
+                <p class="text-xs font-bold tracking-widest text-judicial-blue uppercase mb-2">
+                    Sobre Nosotros
+                </p>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-gray-900 leading-tight mb-5">
+                    UNIDAD DE FLAGRANCIA DE LA CSJ LIMA ESTE
+                </h2>
+                <p class="text-gray-600 text-sm sm:text-base leading-relaxed mb-4">
+                    La Unidad de Flagrancia se caracteriza por reunir en un mismo inmueble a las instituciones que participan en el trámite del proceso inmediato por delitos flagrantes en el distrito judicial de Lima Este.
+                </p>
+                <p class="text-gray-600 text-sm sm:text-base leading-relaxed mb-6">
+                    Bajo un modelo de trabajo articulado y célere, cada actor del sistema de justicia cumple roles específicos: la <strong>Policía Nacional del Perú</strong> se encarga de la detención y custodia; el <strong>Ministerio Público</strong> conduce la investigación y formula requerimiento; la <strong>Defensa Pública</strong> garantiza el derecho de defensa; y el <strong>Poder Judicial</strong> dirige las audiencias y emite resoluciones en plazos reducidos.
+                </p>
+
+                <!-- Badges de instituciones -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+                    <div class="bg-white border border-gray-200 rounded-lg p-3 text-center shadow-sm">
+                        <i class="fa-solid fa-gavel text-judicial-blue text-lg mb-1"></i>
+                        <p class="text-[11px] font-bold text-gray-700">Poder Judicial</p>
+                    </div>
+                    <div class="bg-white border border-gray-200 rounded-lg p-3 text-center shadow-sm">
+                        <i class="fa-solid fa-briefcase text-judicial-blue text-lg mb-1"></i>
+                        <p class="text-[11px] font-bold text-gray-700">Ministerio Público</p>
+                    </div>
+                    <div class="bg-white border border-gray-200 rounded-lg p-3 text-center shadow-sm">
+                        <i class="fa-solid fa-shield-halved text-judicial-blue text-lg mb-1"></i>
+                        <p class="text-[11px] font-bold text-gray-700">Policía Nacional</p>
+                    </div>
+                    <div class="bg-white border border-gray-200 rounded-lg p-3 text-center shadow-sm">
+                        <i class="fa-solid fa-scale-balanced text-judicial-blue text-lg mb-1"></i>
+                        <p class="text-[11px] font-bold text-gray-700">Defensa Pública</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Columna Derecha: Órganos Jurisdiccionales (Acordeón) -->
+            <div class="lg:col-span-6">
+                <h2 class="text-xl sm:text-2xl font-extrabold text-gray-900 uppercase mb-2">
+                    Órganos Jurisdiccionales
+                </h2>
+                <p class="text-sm text-gray-600 mb-5">
+                    Actualmente se cuenta con 3 juzgados de labor exclusiva para la Unidad de Flagrancia de la CSJ Lima Este.
+                </p>
+
+                <div class="space-y-3" id="accordionGroup">
+                    <!-- Acordeón 1 (Abierto por defecto) -->
+                    <div class="accordion-item active bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden">
+                        <button type="button" class="accordion-trigger w-full flex items-center justify-between px-5 py-4 text-left font-bold text-sm text-judicial-blue hover:bg-blue-50/50 transition">
+                            <span>1° JUZGADO DE INVESTIGACIÓN PREPARATORIA TRANSITORIO DE FLAGRANCIA</span>
+                            <span class="accordion-icon ml-3 w-7 h-7 rounded bg-judicial-blue text-white flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-chevron-down text-xs"></i>
+                            </span>
+                        </button>
+                        <div class="accordion-content px-5 bg-gray-50/60 border-t border-gray-100">
+                            <div class="py-4 text-sm text-gray-600 space-y-1.5">
+                                <p><strong class="text-gray-800">Magistrado/a a cargo:</strong> Dr(a). [Nombre del Juez/a editable]</p>
+                                <p><strong class="text-gray-800">Competencia:</strong> Control de detención, prisión preventiva, incoación de proceso inmediato y terminación anticipada.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Acordeón 2 -->
+                    <div class="accordion-item bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden">
+                        <button type="button" class="accordion-trigger w-full flex items-center justify-between px-5 py-4 text-left font-bold text-sm text-judicial-blue hover:bg-blue-50/50 transition">
+                            <span>2° JUZGADO DE INVESTIGACIÓN PREPARATORIA TRANSITORIO DE FLAGRANCIA</span>
+                            <span class="accordion-icon ml-3 w-7 h-7 rounded bg-judicial-blue text-white flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-chevron-down text-xs"></i>
+                            </span>
+                        </button>
+                        <div class="accordion-content px-5 bg-gray-50/60 border-t border-gray-100">
+                            <div class="py-4 text-sm text-gray-600 space-y-1.5">
+                                <p><strong class="text-gray-800">Magistrado/a a cargo:</strong> Dr(a). [Nombre del Juez/a editable]</p>
+                                <p><strong class="text-gray-800">Competencia:</strong> Audiencias de incoación, control de acusación y salidas alternativas en delitos flagrantes.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Acordeón 3 -->
+                    <div class="accordion-item bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden">
+                        <button type="button" class="accordion-trigger w-full flex items-center justify-between px-5 py-4 text-left font-bold text-sm text-judicial-blue hover:bg-blue-50/50 transition">
+                            <span>JUZGADO PENAL UNIPERSONAL TRANSITORIO DE FLAGRANCIA</span>
+                            <span class="accordion-icon ml-3 w-7 h-7 rounded bg-judicial-blue text-white flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-chevron-down text-xs"></i>
+                            </span>
+                        </button>
+                        <div class="accordion-content px-5 bg-gray-50/60 border-t border-gray-100">
+                            <div class="py-4 text-sm text-gray-600 space-y-1.5">
+                                <p><strong class="text-gray-800">Magistrado/a a cargo:</strong> Dr(a). [Nombre del Juez/a editable]</p>
+                                <p><strong class="text-gray-800">Competencia:</strong> Juicio oral inmediato y emisión de sentencia en procesos por flagrancia delictiva.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. SECCIÓN DE ESTADÍSTICAS -->
+    <section id="estadisticas" class="bg-white border-y border-gray-200 py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <p class="text-xs font-bold tracking-widest text-judicial-blue uppercase mb-2">Transparencia e Indicadores</p>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-gray-900">ESTADÍSTICAS DE GESTIÓN</h2>
+                <p class="text-sm text-gray-600 mt-2">Resumen referencial de la producción jurisdiccional y celeridad en la atención de casos.</p>
+            </div>
+
+            <!-- Tarjetas KPI -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-12">
+                <div class="bg-gray-50 border border-gray-200 rounded-xl p-6 shadow-sm">
+                    <div class="w-11 h-11 rounded-lg bg-blue-100 text-judicial-blue flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-gavel text-xl"></i>
+                    </div>
+                    <p class="text-3xl font-extrabold text-gray-900">1,482</p>
+                    <p class="text-sm font-medium text-gray-600 mt-1">Audiencias realizadas</p>
+                </div>
+
+                <div class="bg-gray-50 border border-gray-200 rounded-xl p-6 shadow-sm">
+                    <div class="w-11 h-11 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center mb-4">
+                        <i class="fa-regular fa-clock text-xl"></i>
+                    </div>
+                    <p class="text-3xl font-extrabold text-gray-900">18.5 hrs</p>
+                    <p class="text-sm font-medium text-gray-600 mt-1">Tiempo promedio de atención</p>
+                </div>
+
+                <div class="bg-gray-50 border border-gray-200 rounded-xl p-6 shadow-sm">
+                    <div class="w-11 h-11 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-bolt text-xl"></i>
+                    </div>
+                    <p class="text-3xl font-extrabold text-gray-900">84%</p>
+                    <p class="text-sm font-medium text-gray-600 mt-1">Casos resueltos en &lt; 72 h</p>
+                </div>
+
+                <div class="bg-gray-50 border border-gray-200 rounded-xl p-6 shadow-sm">
+                    <div class="w-11 h-11 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-file-signature text-xl"></i>
+                    </div>
+                    <p class="text-3xl font-extrabold text-gray-900">76%</p>
+                    <p class="text-sm font-medium text-gray-600 mt-1">Porcentaje de sentencias</p>
+                </div>
+            </div>
+
+            <!-- Gráfico de Barras Mensual -->
+            <div class="bg-gray-50 border border-gray-200 rounded-xl p-6 shadow-sm">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                    <h3 class="text-base font-bold text-gray-900">Producción Mensual de Audiencias (2026)</h3>
+                    <span class="text-xs text-gray-500 font-medium">Fuente: Registro referencial - Datos Abiertos</span>
+                </div>
+                <div class="relative w-full h-72">
+                    <canvas id="audienciasChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. SECCIÓN DE PROGRAMACIÓN DE AUDIENCIAS (SERVICIOS) -->
+    <section id="servicios" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+            <div>
+                <p class="text-xs font-bold tracking-widest text-judicial-blue uppercase mb-2">Servicios al Ciudadano</p>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-gray-900">PROGRAMACIÓN DE AUDIENCIAS</h2>
+                <p class="text-sm text-gray-600 mt-1">Consulta la agenda diaria de audiencias presenciales de la Unidad de Flagrancia.</p>
+            </div>
+            <!-- Buscador -->
+            <div class="relative w-full md:w-80">
+                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+                <input
+                    id="searchAudiencias"
+                    type="text"
+                    placeholder="Buscar por expediente, delito o juzgado..."
+                    class="w-full pl-10 pr-4 py-2.5 text-sm bg-white border border-gray-300 rounded-lg focus:ring-2 focus:ring-judicial-blue focus:border-judicial-blue outline-none shadow-sm"
+                >
+            </div>
+        </div>
+
+        <div class="bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-sm">
+                    <thead class="bg-judicial-dark text-white text-xs uppercase tracking-wider">
+                        <tr>
+                            <th class="px-5 py-3.5 font-semibold">Hora</th>
+                            <th class="px-5 py-3.5 font-semibold">N° Expediente</th>
+                            <th class="px-5 py-3.5 font-semibold">Órgano Jurisdiccional</th>
+                            <th class="px-5 py-3.5 font-semibold">Delito</th>
+                            <th class="px-5 py-3.5 font-semibold">Sala</th>
+                            <th class="px-5 py-3.5 font-semibold text-center">Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody id="audienciasTableBody" class="divide-y divide-gray-200">
+                        <tr class="hover:bg-blue-50/40 transition">
+                            <td class="px-5 py-4 font-semibold text-gray-900 whitespace-nowrap">08:30 AM</td>
+                            <td class="px-5 py-4 font-mono text-xs text-gray-700 whitespace-nowrap">00124-2026-0-3202-JR-PE-01</td>
+                            <td class="px-5 py-4 text-gray-700">1° Juzgado de Inv. Preparatoria</td>
+                            <td class="px-5 py-4 text-gray-700">Conducción en estado de ebriedad</td>
+                            <td class="px-5 py-4 text-gray-700 whitespace-nowrap">Sala 01</td>
+                            <td class="px-5 py-4 text-center whitespace-nowrap">
+                                <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">Concluida</span>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-blue-50/40 transition">
+                            <td class="px-5 py-4 font-semibold text-gray-900 whitespace-nowrap">10:00 AM</td>
+                            <td class="px-5 py-4 font-mono text-xs text-gray-700 whitespace-nowrap">00128-2026-0-3202-JR-PE-02</td>
+                            <td class="px-5 py-4 text-gray-700">2° Juzgado de Inv. Preparatoria</td>
+                            <td class="px-5 py-4 text-gray-700">Hurto agravado</td>
+                            <td class="px-5 py-4 text-gray-700 whitespace-nowrap">Sala 02</td>
+                            <td class="px-5 py-4 text-center whitespace-nowrap">
+                                <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800">En curso</span>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-blue-50/40 transition">
+                            <td class="px-5 py-4 font-semibold text-gray-900 whitespace-nowrap">11:30 AM</td>
+                            <td class="px-5 py-4 font-mono text-xs text-gray-700 whitespace-nowrap">00131-2026-0-3202-JR-PE-01</td>
+                            <td class="px-5 py-4 text-gray-700">Juzgado Penal Unipersonal</td>
+                            <td class="px-5 py-4 text-gray-700">Robo agravado en grado de tentativa</td>
+                            <td class="px-5 py-4 text-gray-700 whitespace-nowrap">Sala 03</td>
+                            <td class="px-5 py-4 text-center whitespace-nowrap">
+                                <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-100 text-blue-800">Programada</span>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-blue-50/40 transition">
+                            <td class="px-5 py-4 font-semibold text-gray-900 whitespace-nowrap">02:30 PM</td>
+                            <td class="px-5 py-4 font-mono text-xs text-gray-700 whitespace-nowrap">00135-2026-0-3202-JR-PE-02</td>
+                            <td class="px-5 py-4 text-gray-700">1° Juzgado de Inv. Preparatoria</td>
+                            <td class="px-5 py-4 text-gray-700">Agresiones en contra de las mujeres</td>
+                            <td class="px-5 py-4 text-gray-700 whitespace-nowrap">Sala 01</td>
+                            <td class="px-5 py-4 text-center whitespace-nowrap">
+                                <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-100 text-blue-800">Programada</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div id="noResultsMessage" class="hidden py-8 text-center text-sm text-gray-500">
+                No se encontraron audiencias que coincidan con tu búsqueda.
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. SECCIÓN DE NOTICIAS Y BOLETINES -->
+    <section id="noticias" class="bg-gray-100 py-16 border-t border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <p class="text-xs font-bold tracking-widest text-judicial-blue uppercase mb-2">Actualidad y Publicaciones</p>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-gray-900">NOTICIAS Y BOLETINES</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="boletines">
+                <!-- Tarjeta 1 -->
+                <article class="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden flex flex-col hover:shadow-md transition">
+                    <div class="h-44 bg-gradient-to-br from-judicial-blue to-blue-900 p-6 flex flex-col justify-end text-white">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-blue-200">Noticia</span>
+                        <h3 class="text-lg font-bold leading-snug mt-1">Atención célere en procesos inmediatos por flagrancia</h3>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <p class="text-xs text-gray-400 font-semibold mb-2"><i class="fa-regular fa-calendar mr-1"></i> Diciembre 2026</p>
+                            <p class="text-sm text-gray-600 leading-relaxed">
+                                La Unidad de Flagrancia de la CSJ Lima Este fortalece la coordinación interinstitucional para reducir los tiempos de respuesta judicial.
+                            </p>
+                        </div>
+                        <a href="#contactanos" class="inline-flex items-center gap-1.5 text-sm font-bold text-judicial-blue hover:text-judicial-accent mt-5">
+                            Leer más <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Tarjeta 2 -->
+                <article class="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden flex flex-col hover:shadow-md transition">
+                    <div class="h-44 bg-gradient-to-br from-judicial-red to-red-900 p-6 flex flex-col justify-end text-white">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-red-200">Boletín PDF</span>
+                        <h3 class="text-lg font-bold leading-snug mt-1">Boletín Estadístico Trimestral - CSJ Lima Este</h3>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <p class="text-xs text-gray-400 font-semibold mb-2"><i class="fa-regular fa-file-pdf mr-1"></i> IV Trimestre 2026</p>
+                            <p class="text-sm text-gray-600 leading-relaxed">
+                                Descarga el consolidado de audiencias, resoluciones y sentencias emitidas por los juzgados transitorios de flagrancia.
+                            </p>
+                        </div>
+                        <a href="#" onclick="showToast('Archivo de ejemplo: reemplaza este enlace con tu PDF real en la carpeta assets/.'); return false;" class="inline-flex items-center gap-1.5 text-sm font-bold text-judicial-blue hover:text-judicial-accent mt-5">
+                            <i class="fa-solid fa-download text-xs"></i> Descargar Boletín (PDF)
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Tarjeta 3 -->
+                <article class="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden flex flex-col hover:shadow-md transition">
+                    <div class="h-44 bg-gradient-to-br from-gray-800 to-gray-900 p-6 flex flex-col justify-end text-white">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-gray-300">Guía Ciudadana</span>
+                        <h3 class="text-lg font-bold leading-snug mt-1">¿Cómo funciona la Unidad de Flagrancia?</h3>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <p class="text-xs text-gray-400 font-semibold mb-2"><i class="fa-regular fa-file-pdf mr-1"></i> Edición 2026</p>
+                            <p class="text-sm text-gray-600 leading-relaxed">
+                                Conoce las etapas del proceso inmediato, los derechos del intervenido y los canales de atención en Lima Este.
+                            </p>
+                        </div>
+                        <a href="#" onclick="showToast('Archivo de ejemplo: reemplaza este enlace con tu guía PDF real.'); return false;" class="inline-flex items-center gap-1.5 text-sm font-bold text-judicial-blue hover:text-judicial-accent mt-5">
+                            <i class="fa-solid fa-download text-xs"></i> Descargar Guía (PDF)
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 10. SECCIÓN CONTÁCTANOS Y FOOTER INSTITUCIONAL -->
+    <section id="contactanos" class="bg-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                <!-- Información de contacto -->
+                <div class="lg:col-span-5">
+                    <p class="text-xs font-bold tracking-widest text-judicial-blue uppercase mb-2">Canales de Atención</p>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-gray-900 mb-4">CONTÁCTANOS</h2>
+                    <p class="text-sm text-gray-600 leading-relaxed mb-6">
+                        Para consultas institucionales, programación de audiencias o solicitudes de información, puedes escribirnos o acercarte a nuestra sede.
+                    </p>
+
+                    <div class="space-y-4 text-sm">
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 rounded-lg bg-blue-50 text-judicial-blue flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <p class="font-bold text-gray-900">Dirección</p>
+                                <p class="text-gray-600">Av. Nicolás Ayllón (referencial), Ate - Lima Este, Perú</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 rounded-lg bg-blue-50 text-judicial-blue flex items-center justify-center shrink-0">
+                                <i class="fa-regular fa-clock"></i>
+                            </div>
+                            <div>
+                                <p class="font-bold text-gray-900">Horario de Atención</p>
+                                <p class="text-gray-600">Lunes a Viernes: 08:00 AM - 05:00 PM (Turnos de Flagrancia 24h)</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 rounded-lg bg-blue-50 text-judicial-blue flex items-center justify-center shrink-0">
+                                <i class="fa-regular fa-envelope"></i>
+                            </div>
+                            <div>
+                                <p class="font-bold text-gray-900">Correo Electrónico</p>
+                                <p class="text-gray-600">uf_csjlimaeste@pj.gob.pe</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formulario de contacto -->
+                <div class="lg:col-span-7">
+                    <form id="contactForm" class="bg-gray-50 border border-gray-200 rounded-xl p-6 sm:p-8 shadow-sm space-y-4" novalidate>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="nombre" class="block text-xs font-bold text-gray-700 uppercase mb-1.5">Nombre completo *</label>
+                                <input type="text" id="nombre" required class="w-full px-4 py-2.5 text-sm bg-white border border-gray-300 rounded-lg focus:ring-2 focus:ring-judicial-blue focus:border-judicial-blue outline-none" placeholder="Ej. Juan Pérez">
+                            </div>
+                            <div>
+                                <label for="correo" class="block text-xs font-bold text-gray-700 uppercase mb-1.5">Correo electrónico *</label>
+                                <input type="email" id="correo" required class="w-full px-4 py-2.5 text-sm bg-white border border-gray-300 rounded-lg focus:ring-2 focus:ring-judicial-blue focus:border-judicial-blue outline-none" placeholder="correo@ejemplo.com">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="asunto" class="block text-xs font-bold text-gray-700 uppercase mb-1.5">Asunto *</label>
+                            <input type="text" id="asunto" required class="w-full px-4 py-2.5 text-sm bg-white border border-gray-300 rounded-lg focus:ring-2 focus:ring-judicial-blue focus:border-judicial-blue outline-none" placeholder="Consulta sobre programación / datos abiertos">
+                        </div>
+                        <div>
+                            <label for="mensaje" class="block text-xs font-bold text-gray-700 uppercase mb-1.5">Mensaje *</label>
+                            <textarea id="mensaje" rows="4" required class="w-full px-4 py-2.5 text-sm bg-white border border-gray-300 rounded-lg focus:ring-2 focus:ring-judicial-blue focus:border-judicial-blue outline-none resize-none" placeholder="Escribe tu consulta aquí..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full sm:w-auto bg-judicial-blue hover:bg-judicial-accent text-white text-sm font-bold uppercase tracking-wider px-8 py-3 rounded-lg shadow transition">
+                            <i class="fa-regular fa-paper-plane mr-2"></i>Enviar Mensaje
+                        </button>
+                        <div id="formFeedback" class="hidden text-sm font-medium px-4 py-3 rounded-lg mt-2"></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER INSTITUCIONAL OSCURO -->
+    <footer class="bg-judicial-darker text-gray-300 py-10 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+            <div class="text-center md:text-left">
+                <p class="font-bold text-white uppercase tracking-wide">Unidad de Flagrancia - Corte Superior de Justicia de Lima Este</p>
+                <p class="text-gray-400 mt-1">Portal informativo de referencia | Distrito Judicial de Lima Este</p>
+            </div>
+            <div class="text-center md:text-right text-gray-400">
+                &copy; <span id="currentYear">2026</span> Todos los derechos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Notificación Toast (en lugar de alert) -->
+    <div id="toastNotification" class="fixed bottom-5 right-5 z-50 hidden bg-judicial-darker text-white text-sm px-5 py-3.5 rounded-xl shadow-xl border border-gray-700 max-w-sm">
+        <div class="flex items-center gap-3">
+            <i class="fa-solid fa-circle-info text-blue-400"></i>
+            <span id="toastMessage"></span>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Año actual en footer
+            document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+            // 1. Contador de visitas con localStorage
+            const counterEl = document.getElementById('visitCounter');
+            const STORAGE_KEY = 'uf_csj_lima_este_visitas';
+            let visits = parseInt(localStorage.getItem(STORAGE_KEY) || '1250', 10);
+            visits += 1;
+            localStorage.setItem(STORAGE_KEY, visits.toString());
+            counterEl.textContent = visits.toString().padStart(8, '0');
+
+            // 2. Menú hamburguesa móvil
+            const menuToggle = document.getElementById('menuToggle');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const menuIcon = document.getElementById('menuIcon');
+
+            menuToggle.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+                const isHidden = mobileMenu.classList.contains('hidden');
+                menuIcon.className = isHidden ? 'fa-solid fa-bars text-xl' : 'fa-solid fa-xmark text-xl';
+            });
+
+            document.querySelectorAll('.mobile-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    menuIcon.className = 'fa-solid fa-bars text-xl';
+                });
+            });
+
+            // 3. Acordeón de Órganos Jurisdiccionales
+            const accordionItems = document.querySelectorAll('.accordion-item');
+            accordionItems.forEach(item => {
+                const trigger = item.querySelector('.accordion-trigger');
+                trigger.addEventListener('click', () => {
+                    const isActive = item.classList.contains('active');
+                    accordionItems.forEach(i => i.classList.remove('active'));
+                    if (!isActive) {
+                        item.classList.add('active');
+                    }
+                });
+            });
+
+            // 4. Gráfico de barras mensual con Chart.js
+            const ctx = document.getElementById('audienciasChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Set', 'Oct', 'Nov', 'Dic'],
+                    datasets: [{
+                        label: 'Audiencias Realizadas',
+                        data: [108, 115, 130, 122, 140, 118, 126, 135, 128, 142, 110, 108],
+                        backgroundColor: '#0b3d7a',
+                        hoverBackgroundColor: '#1d4ed8',
+                        borderRadius: 6,
+                        borderSkipped: false,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: '#111827',
+                            padding: 10,
+                            cornerRadius: 8
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: { color: '#e5e7eb' },
+                            ticks: { color: '#4b5563' }
+                        },
+                        x: {
+                            grid: { display: false },
+                            ticks: { color: '#4b5563' }
+                        }
+                    }
+                }
+            });
+
+            // 5. Filtro de búsqueda en la tabla de programación de audiencias
+            const searchInput = document.getElementById('searchAudiencias');
+            const tableBody = document.getElementById('audienciasTableBody');
+            const rows = tableBody.querySelectorAll('tr');
+            const noResults = document.getElementById('noResultsMessage');
+
+            searchInput.addEventListener('input', () => {
+                const query = searchInput.value.toLowerCase().trim();
+                let visibleCount = 0;
+
+                rows.forEach(row => {
+                    const text = row.textContent.toLowerCase();
+                    const matches = text.includes(query);
+                    row.style.display = matches ? '' : 'none';
+                    if (matches) visibleCount++;
+                });
+
+                noResults.classList.toggle('hidden', visibleCount > 0);
+            });
+
+            // 6. Validación del formulario de contacto
+            const contactForm = document.getElementById('contactForm');
+            const formFeedback = document.getElementById('formFeedback');
+
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const nombre = document.getElementById('nombre').value.trim();
+                const correo = document.getElementById('correo').value.trim();
+                const asunto = document.getElementById('asunto').value.trim();
+                const mensaje = document.getElementById('mensaje').value.trim();
+
+                formFeedback.classList.remove('hidden', 'bg-red-100', 'text-red-800', 'bg-emerald-100', 'text-emerald-800');
+
+                if (!nombre || !correo || !asunto || !mensaje) {
+                    formFeedback.classList.add('bg-red-100', 'text-red-800');
+                    formFeedback.textContent = 'Por favor, completa todos los campos obligatorios (*).';
+                    return;
+                }
+
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(correo)) {
+                    formFeedback.classList.add('bg-red-100', 'text-red-800');
+                    formFeedback.textContent = 'Por favor, ingresa un correo electrónico válido.';
+                    return;
+                }
+
+                formFeedback.classList.add('bg-emerald-100', 'text-emerald-800');
+                formFeedback.textContent = '¡Mensaje validado con éxito! (En un sitio estático, puedes conectar este formulario a Formspree o tu correo institucional).';
+                contactForm.reset();
+            });
+        });
+
+        // Función para mostrar notificación tipo toast
+        let toastTimer;
+        function showToast(message) {
+            const toast = document.getElementById('toastNotification');
+            const toastMsg = document.getElementById('toastMessage');
+            toastMsg.textContent = message;
+            toast.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 4000);
+        }
+    </script>
+</body>
+</html>
